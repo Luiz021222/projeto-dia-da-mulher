@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dia Internacional da Mulher — 8 de Março</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5ede0;
+    --rust: #c0392b;
+    --blush: #e8b4a0;
+    --terra: #8b3a2a;
+    --gold: #d4a054;
+    --dark: #1a0f0a;
+    --mid: #4a2820;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--blush);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(232,180,160,0.5);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 4rem 3rem 5rem 5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-date {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 12vw, 11rem);
+    line-height: 0.88;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: slideUp 1s cubic-bezier(0.16,1,0.3,1) 0.3s forwards;
+  }
+
+  .hero-date span {
+    display: block;
+    color: var(--rust);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 1.8vw, 1.4rem);
+    color: var(--blush);
+    margin-top: 2rem;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: slideUp 1s cubic-bezier(0.16,1,0.3,1) 0.5s forwards;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    border: 1px solid var(--blush);
+    color: var(--blush);
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 0.5rem 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: slideUp 1s cubic-bezier(0.16,1,0.3,1) 0.1s forwards;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--rust) 0%, #7b1a10 40%, var(--dark) 100%);
+    opacity: 0.85;
+    z-index: 1;
+    animation: panelReveal 1.2s cubic-bezier(0.16,1,0.3,1) 0s forwards;
+    transform-origin: left;
+  }
+
+  .hero-right-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    padding: 3rem;
+  }
+
+  .hero-symbol {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(10rem, 20vw, 22rem);
+    color: rgba(245,237,224,0.06);
+    line-height: 1;
+    position: absolute;
+    right: -2rem;
+    bottom: -2rem;
+    animation: floatSymbol 6s ease-in-out infinite;
+  }
+
+  .hero-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2.5vw, 2rem);
+    font-weight: 300;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--cream);
+    position: relative;
+    z-index: 3;
+    opacity: 0;
+    animation: fadeIn 1.2s ease 0.8s forwards;
+  }
+
+  .hero-quote::before {
+    content: '"';
+    font-size: 6rem;
+    color: var(--blush);
+    opacity: 0.4;
+    position: absolute;
+    top: -3rem;
+    left: -1rem;
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1;
+  }
+
+  .hero-quote cite {
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blush);
+    margin-top: 1.5rem;
+    font-style: normal;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* Diagonal divider */
+  .hero::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--blush) 30%, var(--blush) 70%, transparent);
+    opacity: 0.3;
+    z-index: 3;
+  }
+
+  /* Scroll indicator */
+  .scroll-cue {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.5s forwards;
+    z-index: 5;
+  }
+
+  .scroll-cue span {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--blush);
+    opacity: 0.6;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--blush), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--rust);
+    padding: 2rem 5rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .stat-item {
+    border-left: 2px solid rgba(245,237,224,0.2);
+    padding-left: 1.5rem;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    color: var(--cream);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,237,224,0.6);
+    margin-top: 0.3rem;
+  }
+
+  /* ── MANIFESTO ── */
+  .manifesto {
+    padding: 8rem 5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    opacity: 0.3;
+    max-width: 80px;
+  }
+
+  .manifesto-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.4;
+    color: var(--cream);
+    max-width: 800px;
+  }
+
+  .manifesto-text em {
+    color: var(--blush);
+    font-style: italic;
+  }
+
+  .manifesto-text strong {
+    color: var(--rust);
+    font-weight: 600;
+  }
+
+  /* ── PILLARS ── */
+  .pillars {
+    padding: 2rem 5rem 8rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--mid);
+  }
+
+  .pillar {
+    background: var(--dark);
+    padding: 3.5rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s ease;
+    cursor: none;
+  }
+
+  .pillar::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--rust), var(--blush));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .pillar:hover::before { transform: scaleX(1); }
+  .pillar:hover { background: #1f1008; }
+
+  .pillar-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: var(--rust);
+    opacity: 0.15;
+    line-height: 1;
+    margin-bottom: -1rem;
+  }
+
+  .pillar-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+
+  .pillar-body {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: rgba(245,237,224,0.55);
+    font-weight: 300;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline-section {
+    padding: 8rem 5rem;
+    background: #120a06;
+  }
+
+  .timeline-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    color: var(--cream);
+    margin-bottom: 5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .timeline-section h2 span { color: var(--rust); }
+
+  .timeline {
+    position: relative;
+    max-width: 900px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--rust), var(--blush), transparent);
+    opacity: 0.3;
+  }
+
+  .tl-item {
+    padding: 0 0 4rem 3rem;
+    position: relative;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .tl-item.visible { opacity: 1; transform: translateX(0); }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -4px; top: 6px;
+    width: 9px; height: 9px;
+    background: var(--rust);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(192,57,43,0.2);
+  }
+
+  .tl-year {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--rust);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+  }
+
+  .tl-desc {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: rgba(245,237,224,0.6);
+    max-width: 600px;
+  }
+
+  .tl-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── VOICES ── */
+  .voices {
+    padding: 8rem 5rem;
+    background: var(--dark);
+  }
+
+  .voices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 4rem;
+    background: var(--mid);
+  }
+
+  .voice-card {
+    background: var(--dark);
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .voice-card::after {
+    content: '"';
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    color: var(--rust);
+    opacity: 0.07;
+    line-height: 1;
+  }
+
+  .voice-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+
+  .voice-name {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .voice-role {
+    font-size: 0.75rem;
+    color: rgba(245,237,224,0.4);
+    margin-top: 0.2rem;
+  }
+
+  /* ── CALL TO ACTION ── */
+  .cta-section {
+    min-height: 70vh;
+    background: var(--rust);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 6rem 4rem;
+  }
+
+  .cta-bg-text {
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(12rem, 30vw, 28rem);
+    color: rgba(26,15,10,0.15);
+    line-height: 0.9;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: slideBg 20s linear infinite;
+  }
+
+  .cta-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+  }
+
+  .cta-content h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    color: var(--cream);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 2rem;
+  }
+
+  .cta-content p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    color: rgba(245,237,224,0.8);
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    border: 2px solid var(--cream);
+    color: var(--cream);
+    padding: 1rem 2.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .cta-btn:hover {
+    background: var(--cream);
+    color: var(--rust);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0d0703;
+    padding: 3rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(245,237,224,0.05);
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    color: var(--cream);
+  }
+
+  .footer-logo span { color: var(--rust); }
+
+  footer p {
+    font-size: 0.75rem;
+    color: rgba(245,237,224,0.3);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes panelReveal {
+    from { opacity: 0; }
+    to   { opacity: 0.85; }
+  }
+
+  @keyframes floatSymbol {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%       { transform: translateY(-20px) rotate(3deg); }
+  }
+
+  @keyframes scrollLine {
+    0%   { transform: scaleY(1); transform-origin: top; }
+    50%  { transform: scaleY(0); transform-origin: top; }
+    50.1%{ transform: scaleY(0); transform-origin: bottom; }
+    100% { transform: scaleY(1); transform-origin: bottom; }
+  }
+
+  @keyframes slideBg {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 50vh; }
+    .hero::after { display: none; }
+    .stats-strip { grid-template-columns: repeat(2, 1fr); padding: 2rem; }
+    .manifesto, .voices, .timeline-section { padding: 4rem 2rem; }
+    .pillars { grid-template-columns: 1fr; padding: 0; }
+    .voices-grid { grid-template-columns: 1fr; }
+    .hero-left { padding: 3rem 2rem 4rem; }
+    .scroll-cue { left: 2rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Dia Internacional da Mulher</span>
+    <h1 class="hero-date">
+      8 DE<span>MARÇO</span>
+    </h1>
+    <p class="hero-subtitle">Força, resistência e transformação — ontem, hoje e sempre.</p>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-right-inner">
+      <blockquote class="hero-quote">
+        Ninguém nasce mulher: torna-se mulher.
+        <cite>— Simone de Beauvoir</cite>
+      </blockquote>
+      <div class="hero-symbol">♀</div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Rolar</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-num">1911</div>
+    <div class="stat-label">Primeira celebração oficial</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">+100</div>
+    <div class="stat-label">Anos de luta e conquistas</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">195</div>
+    <div class="stat-label">Países que celebram o dia</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">3.9B</div>
+    <div class="stat-label">Mulheres no mundo</div>
+  </div>
+</div>
+
+<!-- ── MANIFESTO ── -->
+<section class="manifesto">
+  <div class="section-label">Manifesto</div>
+  <p class="manifesto-text">
+    Celebrar o Dia da Mulher é <em>lembrar</em> que cada direito conquistado nasceu de <strong>coragem</strong>, de vozes que se recusaram ao silêncio. É reconhecer que a luta por igualdade não é um favor — é <em>justiça</em>. E que ainda há muito caminho a percorrer juntas.
+  </p>
+</section>
+
+<!-- ── PILLARS ── -->
+<section class="pillars">
+  <div class="pillar">
+    <div class="pillar-number">01</div>
+    <h3 class="pillar-title">Igualdade</h3>
+    <p class="pillar-body">Direitos iguais, salários iguais, oportunidades iguais. A paridade de gênero não é uma meta distante — é uma necessidade urgente para um mundo mais justo.</p>
+  </div>
+  <div class="pillar">
+    <div class="pillar-number">02</div>
+    <h3 class="pillar-title">Autonomia</h3>
+    <p class="pillar-body">O direito de decidir sobre o próprio corpo, carreira e destino. Liberdade não se pede — se constrói, se defende e se celebra a cada dia.</p>
+  </div>
+  <div class="pillar">
+    <div class="pillar-number">03</div>
+    <h3 class="pillar-title">Sororidade</h3>
+    <p class="pillar-body">Mulheres que apoiam mulheres. A força coletiva que nasce quando se escolhe colaborar em vez de competir, acolher em vez de excluir.</p>
+  </div>
+</section>
+
+<!-- ── TIMELINE ── -->
+<section class="timeline-section">
+  <h2>Uma história de <span>conquistas</span></h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1848</div>
+      <div class="tl-title">Declaração de Sêneca Falls</div>
+      <p class="tl-desc">Primeira convenção pelos direitos das mulheres nos EUA. Elizabeth Cady Stanton e Lucretia Mott lideraram a declaração exigindo direito ao voto e igualdade civil.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1911</div>
+      <div class="tl-title">Primeiro Dia Internacional da Mulher</div>
+      <p class="tl-desc">Clara Zetkin propôs a criação do Dia Internacional da Mulher na Conferência Internacional de Mulheres Socialistas em Copenhague. Mais de 1 milhão celebraram.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1932</div>
+      <div class="tl-title">Voto Feminino no Brasil</div>
+      <p class="tl-desc">Bertha Lutz liderou o movimento sufragista brasileiro. O Brasil se tornou o 4º país das Américas a garantir o sufrágio feminino.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1975</div>
+      <div class="tl-title">ONU oficializa a data</div>
+      <p class="tl-desc">As Nações Unidas adotam oficialmente o 8 de março como Dia Internacional da Mulher, reconhecendo globalmente a luta pela igualdade de gênero.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">Hoje</div>
+      <div class="tl-title">A luta continua</div>
+      <p class="tl-desc">Movimentos como #MeToo, feminismo interseccional e líderes globais continuam redefinindo o que significa equidade — porque ainda há muito a conquistar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── VOICES ── -->
+<section class="voices">
+  <div class="section-label">Vozes que ecoam</div>
+  <div class="voices-grid">
+    <div class="voice-card">
+      <p class="voice-text">A questão não é quem vai me deixar; é quem vai me deter.</p>
+      <div class="voice-name">Ayn Rand</div>
+      <div class="voice-role">Filósofa e escritora</div>
+    </div>
+    <div class="voice-card">
+      <p class="voice-text">Quando toda a mulher puder ir a qualquer lugar com segurança, então seremos realmente livres.</p>
+      <div class="voice-name">Malala Yousafzai</div>
+      <div class="voice-role">Ativista e Nobel da Paz</div>
+    </div>
+    <div class="voice-card">
+      <p class="voice-text">Não estou à procura de aprovação. Eu sei quem sou e o que sou capaz de fazer.</p>
+      <div class="voice-name">Serena Williams</div>
+      <div class="voice-role">Atleta e empreendedora</div>
+    </div>
+    <div class="voice-card">
+      <p class="voice-text">Se você quer que algo seja feito, chame uma mulher ocupada.</p>
+      <div class="voice-name">Martha Gill</div>
+      <div class="voice-role">Jornalista e escritora</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+  <div class="cta-bg-text">MULHER MULHER MULHER MULHER MULHER MULHER &nbsp;&nbsp;</div>
+  <div class="cta-content">
+    <h2>Celebre.<br>Lute.<br>Inspire.</h2>
+    <p>O 8 de março não é apenas um dia no calendário. É um lembrete de que a transformação começa com cada uma de nós — e com todos que escolhem ser aliados.</p>
+    <a href="#" class="cta-btn">Compartilhe esta mensagem</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">8 DE <span>MARÇO</span></div>
+  <p>Dia Internacional da Mulher · Todos os anos, toda luta vale</p>
+  <p>Feito com amor ♥</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top  = my + 'px';
+  });
+
+  (function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+
+  // Timeline scroll reveal
+  const items = document.querySelectorAll('.tl-item');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 120);
+      }
+    });
+  }, { threshold: 0.15 });
+  items.forEach(el => obs.observe(el));
+
+  // CTA share
+  document.querySelector('.cta-btn').addEventListener('click', e => {
+    e.preventDefault();
+    if (navigator.share) {
+      navigator.share({ title: '8 de Março — Dia da Mulher', text: 'Celebre, lute e inspire. Feliz Dia Internacional da Mulher! ♀', url: window.location.href });
+    } else {
+      navigator.clipboard.writeText(window.location.href).then(() => alert('Link copiado! Compartilhe com quem você ama ♥'));
+    }
+  });
+</script>
+</body>
+</html>
